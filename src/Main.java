@@ -9,7 +9,9 @@ public class Main {
 //        intArr2();
 //        intArr4();
 //        strArr();
-        sortArr();
+//        sortArr();
+//        randomArr();
+        customArr();
     }
 
     /* Task 1: Write a program that creates an array of integers with a length of 3. Assign the values 1, 2, and 3 to the
@@ -106,10 +108,7 @@ public class Main {
         for (String item : arr) {
             System.out.println(item);
         }
-
-
     }
-
 
     /* Task 9: Write a program to sort the following int array in ascending order: {4, 2, 9, 13, 1, 0}. Print the array
      in ascending order, and print the smallest and the largest element of the array. The output will look like the
@@ -127,10 +126,40 @@ public class Main {
 
     /* Task 10: Create an array that includes an integer, 3 strings, and 1 double. Print the array.
      */
+    static void randomArr() {
+        Object[] arr = new Object[5];
+        arr[0] = 1;
+        arr[1] = "One";
+        arr[2] = "Two";
+        arr[3] = "Three";
+        arr[4] = 0.01d;
+
+        System.out.println(Arrays.toString(arr));
+    }
+
 
     /* Task 11: Write some Java code that asks the user how many favorite things they have. Based on their answer,
     you should create a String array of the correct size. Then ask the user to enter the things and store them in the
     array you created. Finally, print out the contents of the array.
      */
+    static void customArr() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a number representing how many favorite things you own:");
+        int userInput = sc.nextInt();
+        String[] arr = new String[userInput];
+
+        System.out.printf("You have %d favorite things. Now well enter them.\n", userInput);
+
+        for (int i = 1; i <= userInput; i++) {
+            System.out.printf("%d =>\n", i);
+            arr[i - 1] = sc.next();
+        }
+        System.out.println(Arrays.toString(arr));
+
+        sc.close();
+
+    }
+
 
 }
